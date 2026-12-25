@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111522">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="My Planner">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>My Planner</title>
+</head>
+<body>
+  <div id="authView" class="auth-wrap">
+    <section class="auth-card">
+      <div class="brand-mark">MP</div>
+      <p class="eyebrow">IL TUO SPAZIO PERSONALE</p>
+      <h1>My Planner<span>.</span></h1>
+      <p class="muted">Il tuo programma, sempre sincronizzato tra iPhone e PC.</p>
+      <form id="authForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="nome@email.com">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Almeno 6 caratteri">
+        <button class="primary full" id="loginBtn" type="submit">Accedi</button>
+      </form>
+      <button class="text-button full" id="signupBtn" type="button">Crea un account</button>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+      <p class="tiny muted">I tuoi dati sono privati e associati al tuo account.</p>
+    </section>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small">MP</div><span>My Planner<span class="accent">.</span></span></div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-tab="week">▦ <span>Settimana</span></button>
+        <button class="nav-item" data-tab="tasks">☑ <span>Tutte le attività</span></button>
+        <button class="nav-item" data-tab="notes">▤ <span>Note</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sync-state"><span class="online-dot"></span><span id="syncLabel">Connesso</span></div>
+        <button id="logoutBtn" class="text-button">Esci dall'account</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="todayLabel">IL TUO SPAZIO PERSONALE</p>
+          <h1 id="pageTitle">La tua settimana<span class="accent">.</span></h1>
+        </div>
+        <div class="top-actions">
+          <button id="notifyBtn" class="icon-button" title="Attiva notifiche" aria-label="Attiva notifiche">♧</button>
+          <div class="avatar" id="avatar">M</div>
+        </div>
+      </header>
+
+      <section id="weekTab" class="tab-panel">
+        <div class="welcome-card">
+          <div>
+            <p class="eyebrow light">IL PUNTO DELLA SITUAZIONE</p>
+            <h2 id="welcomeTitle">Ciao! Ecco il tuo programma.</h2>
+            <p id="welcomeSub">Un passo alla volta, senza riempire ogni momento.</p>
+          </div>
+          <div class="progress-ring" id="progressRing"><strong id="progressNumber">0%</strong><span>completato</span></div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">CALENDARIO</p><h2>La settimana</h2></div>
+          <div class="week-controls">
+            <button id="prevWeek" class="icon-button" aria-label="Settimana precedente">‹</button>
+            <span id="weekRange"></span>
+            <button id="nextWeek" class="icon-button" aria-label="Settimana successiva">›</button>
+          </div>
+        </div>
+        <div id="weekStrip" class="week-strip"></div>
+
+        <div class="section-heading activity-heading">
+          <div><p class="eyebrow">PIANO DEL GIORNO</p><h2 id="selectedDateTitle">Attività</h2></div>
+          <button class="primary compact" id="addTaskBtn">＋ Nuova attività</button>
+        </div>
+        <div id="dayTasks" class="task-list"></div>
+      </section>
+
+      <section id="tasksTab" class="tab-panel hidden">
+        <div class="section-heading"><div><p class="eyebrow">TUTTO SOTTO CONTROLLO</p><h2>Tutte le attività</h2></div><button class="primary compact" id="addTaskBtn2">＋ Nuova attività</button></div>
+        <div class="filter-row">
+          <button class="filter-chip selected" data-filter="all">Tutte</button>
+          <button class="filter-chip" data-filter="open">Da fare</button>
+          <button class="filter-chip" data-filter="done">Completate</button>
+        </div>
+        <div id="allTasks" class="task-list"></div>
+      </section>
+
+      <section id="notesTab" class="tab-panel hidden">
+        <div class="section-heading"><div><p class="eyebrow">APPUNTI PERSONALI</p><h2>Le tue note</h2></div><button class="primary compact" id="newNoteBtn">＋ Nuova nota</button></div>
+        <div class="notes-layout">
+          <div id="notesList" class="notes-list"></div>
+          <form id="noteEditor" class="note-editor">
+            <input id="noteTitle" maxlength="100" placeholder="Titolo della nota">
+            <textarea id="noteBody" rows="12" placeholder="Scrivi qui i tuoi appunti..."></textarea>
+            <div class="editor-footer"><span id="noteStatus" class="tiny muted">Le modifiche vengono salvate online.</span><button class="primary compact" type="submit">Salva nota</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="taskDialog" class="modal">
+    <form id="taskForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">ORGANIZZA LA GIORNATA</p><h2 id="taskDialogTitle">Nuova attività</h2></div><button type="button" class="icon-button" id="closeTaskDialog">×</button></div>
+      <label for="taskTitle">Attività</label><input id="taskTitle" required maxlength="120" placeholder="Es. Matematica — funzioni">
+      <div class="form-grid">
+        <div><label for="taskDate">Data</label><input id="taskDate" type="date" required></div>
+        <div><label for="taskTime">Ora</label><input id="taskTime" type="time"></div>
+      </div>
+      <label for="taskCategory">Categoria</label>
+      <select id="taskCategory"><option>Studio</option><option>Palestra</option><option>Fortnite</option><option>Trading</option><option>Anime</option><option>Videogiochi</option><option>Personale</option><option>Tempo libero</option></select>
+      <label for="taskReminder">Promemoria</label>
+      <select id="taskReminder"><option value="0">Nessun promemoria</option><option value="10">10 minuti prima</option><option value="30">30 minuti prima</option><option value="60">1 ora prima</option></select>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancelTask">Annulla</button><button type="submit" class="primary">Salva attività</button></div>
+      <p id="taskMessage" class="message"></p>
+    </form>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
