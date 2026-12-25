@@ -18,3 +18,19 @@ self.addEventListener("fetch", event => {
     return response;
   }).catch(() => caches.match("./index.html"))));
 });
+
+self.addEventListener("push", event => {
+  const data = event.data ? event.data.json() : {};
+  const title = data.title || "My Planner";
+  const options = {
+    body: data.body || "Hai un'attività in programma!",
+    icon: "./icon-192.png",
+    badge: "./icon-192.png"
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  event.waitUntil(clients.openWindow("./"));
+});
