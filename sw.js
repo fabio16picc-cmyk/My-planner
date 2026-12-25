@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-planner-v1";
+const CACHE_NAME = "my-planner-v2";
 const APP_FILES = ["./", "./index.html", "./style.css", "./app.js", "./config.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
