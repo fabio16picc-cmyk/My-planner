@@ -3,13 +3,13 @@ const supabaseUrl = (cfg.supabaseUrl || "").trim();
 const supabaseKey = (cfg.supabaseAnonKey || cfg.supabasePublishableKey || "").trim();
 const vapidPublicKey = (cfg.vapidPublicKey || "").trim();
 
+const sdkLoaded = Boolean(window.supabase && typeof window.supabase.createClient === "function");
 const configured = Boolean(
   supabaseUrl &&
   supabaseKey &&
   !supabaseUrl.includes("INSERISCI") &&
   !supabaseKey.includes("INSERISCI") &&
-  window.supabase &&
-  typeof window.supabase.createClient === "function"
+  sdkLoaded
 );
 
 const client = configured ? window.supabase.createClient(supabaseUrl, supabaseKey) : null;
@@ -104,7 +104,13 @@ function showApp() {
 
 async function signIn(email, password) {
   if (!client) {
-    setMessage("authMessage", "Configura prima URL e chiave pubblica di Supabase in config.js.");
+    if (!supabaseUrl || !supabaseKey) {
+      setMessage("authMessage", "Errore: config.js non caricato o vuoto.");
+    } else if (!sdkLoaded) {
+      setMessage("authMessage", "Errore: libreria Supabase (CDN) non caricata sull'iPhone.");
+    } else {
+      setMessage("authMessage", "Configura prima URL e chiave pubblica di Supabase in config.js.");
+    }
     return;
   }
   const cleanEmail = (email || "").trim();
@@ -124,7 +130,13 @@ async function signIn(email, password) {
 
 async function signUp(email, password) {
   if (!client) {
-    setMessage("authMessage", "Configura prima URL e chiave pubblica di Supabase in config.js.");
+    if (!supabaseUrl || !supabaseKey) {
+      setMessage("authMessage", "Errore: config.js non caricato o vuoto.");
+    } else if (!sdkLoaded) {
+      setMessage("authMessage", "Errore: libreria Supabase (CDN) non caricata sull'iPhone.");
+    } else {
+      setMessage("authMessage", "Configura prima URL e chiave pubblica di Supabase in config.js.");
+    }
     return;
   }
   const cleanEmail = (email || "").trim();
@@ -490,7 +502,13 @@ function init() {
   );
 
   if (!configured) {
-    setMessage("authMessage", "Configura prima Supabase: controlla supabaseUrl, supabaseAnonKey e il caricamento dell'SDK in index.html.");
+    if (!supabaseUrl || !supabaseKey) {
+      setMessage("authMessage", "Errore: config.js non caricato o vuoto.");
+    } else if (!sdkLoaded) {
+      setMessage("authMessage", "Errore: libreria Supabase (CDN) non caricata sull'iPhone.");
+    } else {
+      setMessage("authMessage", "Configura prima Supabase: controlla supabaseUrl e supabaseAnonKey in config.js.");
+    }
     return;
   }
 
