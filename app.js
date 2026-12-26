@@ -180,7 +180,7 @@ async function seedInitialTasks() {
     time: time || null,
     category,
     done: false,
-    reminder_minutes: 0,
+    reminder_minutes: 10,
     reminder_sent: false
   }));
   const { data, error } = await client.from("tasks").insert(rows).select();
@@ -363,7 +363,7 @@ async function handleTaskSubmit(event) {
     time: $("taskTime").value || null,
     category: $("taskCategory").value,
     done: false,
-    reminder_minutes: Number($("taskReminder").value || 0),
+    reminder_minutes: Number($("taskReminder").value || 10),
     reminder_sent: false
   };
   try {
